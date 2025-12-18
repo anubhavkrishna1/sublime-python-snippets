@@ -1,0 +1,25 @@
+<snippet>
+    <content><![CDATA[
+import aiohttp
+import aiofiles
+import asyncio
+
+async def download_file(url, filename):
+    async with aiohttp.ClientSession() as session:
+        async with session.get(url) as response:
+            if response.status == 200:
+                async with aiofiles.open(filename, mode='wb') as f:
+                    await f.write(await response.read())
+                print(f"File downloaded: {filename}")
+            else:
+                print(f"Request failed with status code {response.status}")
+
+# Run the async function
+url = '${1:https://example.com/file.pdf}'
+filename = '${2:downloaded_file.pdf}'
+asyncio.run(download_file(url, filename))
+]]></content>
+    <tabTrigger>aiofiles</tabTrigger>
+    <scope>source.python</scope>
+    <description>Aiohttp with Aiofiles</description>
+</snippet>

@@ -1,0 +1,24 @@
+<snippet>
+    <content><![CDATA[
+import requests
+from bs4 import BeautifulSoup
+
+response = requests.get('${1:https://example.com}')
+if response.status_code == 200:
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Example: Find all links
+    links = soup.find_all('a')
+    for link in links:
+        print(link.get('href'))
+    
+    # Example: Find element by class
+    # element = soup.find('div', class_='${2:class-name}')
+    # print(element.text)
+else:
+    print(f"Request failed with status code {response.status_code}")
+]]></content>
+    <tabTrigger>reqbs4</tabTrigger>
+    <scope>source.python</scope>
+    <description>Requests with BeautifulSoup4</description>
+</snippet>

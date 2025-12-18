@@ -1,0 +1,33 @@
+<snippet>
+    <content><![CDATA[
+import aiohttp
+import asyncio
+
+async def fetch_url(session, url):
+    async with session.get(url) as response:
+        if response.status == 200:
+            data = await response.json()
+            return {'url': url, 'data': data}
+        else:
+            return {'url': url, 'error': response.status}
+
+async def fetch_multiple_urls(urls):
+    async with aiohttp.ClientSession() as session:
+        tasks = [fetch_url(session, url) for url in urls]
+        results = await asyncio.gather(*tasks)
+        return results
+
+# Run the async function with multiple URLs
+urls = [
+    '${1:https://api.example.com/data1}',
+    '${2:https://api.example.com/data2}',
+    '${3:https://api.example.com/data3}'
+]
+results = asyncio.run(fetch_multiple_urls(urls))
+for result in results:
+    print(result)
+]]></content>
+    <tabTrigger>aiomulti</tabTrigger>
+    <scope>source.python</scope>
+    <description>Aiohttp Multiple Concurrent Requests</description>
+</snippet>
