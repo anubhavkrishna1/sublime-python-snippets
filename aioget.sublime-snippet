@@ -1,0 +1,24 @@
+<snippet>
+    <content><![CDATA[
+import aiohttp
+import asyncio
+
+async def fetch_data(url):
+    async with aiohttp.ClientSession() as session:
+        async with session.get(url) as response:
+            if response.status == 200:
+                data = await response.json()
+                return data
+            else:
+                print(f"Request failed with status code {response.status}")
+                return None
+
+# Run the async function
+url = '${1:https://api.example.com/data}'
+data = asyncio.run(fetch_data(url))
+print(data)
+]]></content>
+    <tabTrigger>aioget</tabTrigger>
+    <scope>source.python</scope>
+    <description>Aiohttp GET Request</description>
+</snippet>

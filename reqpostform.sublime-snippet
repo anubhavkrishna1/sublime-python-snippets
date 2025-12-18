@@ -1,0 +1,22 @@
+<snippet>
+    <content><![CDATA[
+import requests
+
+url = '${1:https://api.example.com/form}'
+data = {
+    '${2:field1}': '${3:value1}',
+    '${4:field2}': '${5:value2}'
+}
+
+# For form data submission
+response = requests.post(url, data=data)
+if response.status_code == 200:
+    result = response.json()
+    print(result)
+else:
+    print(f"Request failed with status code {response.status_code}")
+]]></content>
+    <tabTrigger>reqpostform</tabTrigger>
+    <scope>source.python</scope>
+    <description>Requests POST with Form Data</description>
+</snippet>
